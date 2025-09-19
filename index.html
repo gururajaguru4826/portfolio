@@ -1,0 +1,147 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Name — Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Portfolio of Your Name — designer / developer.">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">YourName</a>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Hi, I'm <span class="accent">Your Name</span></h1>
+          <p class="lead">A brief one-line description — e.g., Front-end developer creating clean, accessible interfaces.</p>
+          <p>
+            <a class="btn" href="#projects">See my work</a>
+            <a class="btn ghost" href="#contact">Hire me</a>
+          </p>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <!-- Replace with your headshot or illustration -->
+          <div class="avatar">YN</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <h2>About</h2>
+        <p>
+          Short paragraph about you: skills, experience, or what you love building.
+        </p>
+        <ul class="skills">
+          <li>HTML &amp; CSS</li>
+          <li>JavaScript</li>
+          <li>React / Vue</li>
+          <li>UI Design</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="card-media" role="img" aria-label="Project 1 screenshot">Proj 1</div>
+            <div class="card-body">
+              <h3>Project One</h3>
+              <p>Short description — what it does and what you built.</p>
+              <p class="card-links">
+                <a href="#" target="_blank" rel="noopener">Live</a> ·
+                <a href="#" target="_blank" rel="noopener">Code</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media" role="img" aria-label="Project 2 screenshot">Proj 2</div>
+            <div class="card-body">
+              <h3>Project Two</h3>
+              <p>Short description — technology used and outcome.</p>
+              <p class="card-links">
+                <a href="#" target="_blank" rel="noopener">Live</a> ·
+                <a href="#" target="_blank" rel="noopener">Code</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media" role="img" aria-label="Project 3 screenshot">Proj 3</div>
+            <div class="card-body">
+              <h3>Project Three</h3>
+              <p>Short description — problem solved or results.</p>
+              <p class="card-links">
+                <a href="#" target="_blank" rel="noopener">Live</a> ·
+                <a href="#" target="_blank" rel="noopener">Code</a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p>If you'd like to work together, email me at <a href="mailto:your@email.com">your@email.com</a>.
+        Or use the form below.</p>
+
+        <form class="contact-form" action="#" method="post" onsubmit="alert('Form submission demo — replace action with your backend'); return false;">
+          <label>
+            <span>Name</span>
+            <input type="text" name="name" required>
+          </label>
+
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" required>
+          </label>
+
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+
+          <button class="btn" type="submit">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Your Name — Built with ❤️</p>
+    </div>
+  </footer>
+
+  <script>
+    // small JS for menu toggle and year (keeps HTML pure but small enhancement)
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('nav-open');
+    });
+  </script>
+</body>
+</html>
